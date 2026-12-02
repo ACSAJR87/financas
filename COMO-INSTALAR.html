@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finanças Pessoais — como instalar e usar</title>
+<style>
+body{font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a;max-width:820px;margin:0 auto;padding:28px 20px 60px;background:#f8fafc}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:34px 0 8px;padding-top:14px;border-top:1px solid #e2e8f0;color:#0f766e}
+.lead{color:#475569}.box{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 18px;margin:12px 0}
+.tip{background:#ecfdf5;border-color:#a7f3d0}.warn{background:#fffbeb;border-color:#fde68a}
+code{background:#f1f5f9;padding:1px 6px;border-radius:6px;font-size:.92em}li{margin:6px 0}b{color:#0f172a}
+</style></head><body>
+<h1>Finanças Pessoais</h1>
+<p class="lead">App de controle de gastos para iPhone e Windows, que funciona offline e guarda os dados criptografados no próprio aparelho.</p>
+
+<div class="box tip"><b>Resumo:</b> (1) publique a pasta do app num endereço https gratuito, uma vez só; (2) abra esse endereço no iPhone e no PC e instale como app; (3) use um arquivo no Google Drive para manter os dois sincronizados.</div>
+
+<h2>1. Publicar o app (uma vez, grátis)</h2>
+<p>O iPhone só instala apps web e libera a criptografia quando eles são abertos por um endereço <b>https</b>. Publicar o app <b>não publica seus dados</b>: o que vai para a internet é só o programa (estes arquivos). Seus lançamentos ficam somente nos seus aparelhos.</p>
+<div class="box"><b>Opção A — GitHub Pages</b>
+<ol>
+<li>Crie uma conta gratuita em <code>github.com</code>.</li>
+<li>Clique em <b>New repository</b>, dê o nome <code>financas</code>, marque <b>Public</b> e crie.</li>
+<li>Clique em <b>uploading an existing file</b> e arraste <b>todo o conteúdo</b> desta pasta (index.html, styles.css, sw.js, manifest.webmanifest e as pastas <code>js</code> e <code>icons</code>). Clique em <b>Commit changes</b>.</li>
+<li>Vá em <b>Settings › Pages</b>, em “Branch” escolha <code>main</code> e <code>/ (root)</code> e salve.</li>
+<li>Em 1 ou 2 minutos o app estará em <code>https://SEU-USUARIO.github.io/financas/</code>.</li>
+</ol></div>
+<div class="box"><b>Opção B — Netlify Drop</b>
+<ol><li>Acesse <code>app.netlify.com/drop</code> e crie uma conta gratuita.</li><li>Arraste a pasta do app para a página. Pronto: você recebe um endereço https (dá para renomear em <i>Site settings</i>).</li></ol></div>
+
+<h2>2. Instalar no iPhone</h2>
+<ol>
+<li>Abra o endereço do app no <b>Safari</b>.</li>
+<li>Toque em <b>Compartilhar</b> (quadrado com seta) › <b>Adicionar à Tela de Início</b> › <b>Adicionar</b>.</li>
+<li>Abra o app pelo ícone <b>Finanças</b> e crie sua senha. Ele funciona sem internet.</li>
+</ol>
+<div class="box warn">Use sempre o ícone da Tela de Início. O app instalado tem armazenamento próprio e protegido; os dados que você digitar numa aba comum do Safari ficam separados.</div>
+
+<h2>3. Instalar no Windows</h2>
+<ol>
+<li>Abra o mesmo endereço no <b>Microsoft Edge</b> (ou Chrome).</li>
+<li>No Edge: menu <b>⋯</b> › <b>Aplicativos</b> › <b>Instalar este site como aplicativo</b>. No Chrome: ícone de instalar na barra de endereço.</li>
+<li>O app ganha um ícone no Menu Iniciar e pode ser fixado na barra de tarefas. Crie o cofre com a <b>mesma senha</b> do iPhone.</li>
+</ol>
+
+<h2>4. Sincronizar o iPhone com o PC</h2>
+<p>A sincronização usa um único arquivo criptografado (<code>financas-sincronizacao.json</code>) numa pasta de nuvem sua. Funciona com <b>Google Drive</b> (recomendado para você), OneDrive ou iCloud. No PC, instale o <i>Google Drive para computador</i> (drive.google.com/drive/download), para o Drive aparecer como uma pasta no Windows.</p>
+<ol>
+<li><b>No PC:</b> Ajustes › Sincronização › <b>Criar arquivo de sincronização</b> e salve na pasta do <b>Google Drive para computador</b> (unidade G: / Meu Drive). Daí em diante o PC sincroniza sozinho ao abrir e a cada alteração. Se o Windows pedir permissão de acesso ao arquivo, toque no ícone de sincronizar (↻).</li>
+<li><b>No iPhone:</b> instale o app <b>Google Drive</b> e entre com a mesma conta. Em Arquivos › Locais › <b>Drive</b>, ele aparece no app Arquivos (se não aparecer, ative-o em Arquivos › ⋯ › Editar).</li>
+<li>No app Finanças do iPhone, toque em <b>Receber dados do arquivo</b> e escolha o arquivo no Google Drive. Os dados são <b>mesclados</b>, sem apagar nada.</li>
+<li>Depois de lançar no iPhone, toque em <b>Enviar dados para o arquivo</b> › <i>Salvar em Arquivos</i> › Drive › <b>Substituir</b>.</li>
+</ol>
+<div class="box">Se o mesmo lançamento for editado nos dois aparelhos, vale a edição mais recente. Exclusões também são sincronizadas. Se o arquivo tiver sido criado com outra senha, o app pede essa senha.</div>
+
+<h2>5. Primeiros passos</h2>
+<ol>
+<li><b>Contas e cartões</b> (Ajustes): cadastre bancos, poupança, carteira e cartões, informando o <b>saldo atual</b>. Nos cartões, informe também o limite e os dias de <b>fechamento</b> e <b>vencimento</b>: o app monta as faturas automaticamente.</li>
+<li><b>Recorrências</b> (Planejar): salário, aluguel, escola, assinaturas. O app cria os lançamentos previstos de cada mês, e você só confirma com “Paguei”/“Recebi”.</li>
+<li><b>Lançamentos</b>: botão <b>+</b>. Compras parceladas: escolha “Parcelar em” e informe o valor total.</li>
+<li><b>Orçamento</b> (Planejar): defina limites por categoria. O botão “Preencher com a média” usa seus gastos reais.</li>
+<li><b>Metas</b>: comece pela reserva de emergência (o ideal é cobrir de 3 a 6 meses de gastos essenciais).</li>
+<li><b>Dívidas</b>: cadastre saldo, juros e parcela. O app simula a quitação pelos métodos avalanche e bola de neve.</li>
+<li><b>Lembretes</b>: em Ajustes › Exportar, gere o arquivo de calendário (.ics) e abra no iPhone ou no Outlook para receber alertas na véspera de cada vencimento.</li>
+<li><b>Extratos</b>: no PC, importe arquivos OFX/CSV do banco (Ajustes › Importar). Os repetidos são ignorados.</li>
+</ol>
+
+<h2>6. Segurança</h2>
+<ul>
+<li>Criptografia AES-256-GCM com chave derivada da sua senha (PBKDF2-SHA256, 310 mil iterações). Sem a senha, os dados são ilegíveis, inclusive no arquivo de sincronização.</li>
+<li>Sem cadastro, sem servidor, sem anúncios e sem rastreadores. O app não faz nenhuma conexão externa.</li>
+<li>Bloqueio automático por inatividade (configurável). A tela é desfocada ao trocar de app, e há o modo “ocultar valores” (ícone do olho).</li>
+<li><b>A senha não pode ser recuperada.</b> Guarde-a num lugar seguro e faça backups de vez em quando (Ajustes › Backup criptografado). O próprio arquivo de sincronização no OneDrive também funciona como backup.</li>
+</ul>
+
+<h2>7. Atualizações futuras</h2>
+<p>Para publicar uma nova versão, substitua os arquivos no GitHub ou no Netlify. Os aparelhos baixam a atualização sozinhos e a aplicam a partir da segunda abertura. Seus dados não são afetados.</p>
+</body></html>
